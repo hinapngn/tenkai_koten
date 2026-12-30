@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+src/index.html
+src/og.html
+src/og-full.png

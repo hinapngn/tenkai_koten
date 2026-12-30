@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 1H5" stroke="#000" stroke-width="1.6"/></pattern>
+<g id="l"><path d="M0 0C28 -34 74 -38 118 0C74 38 28 34 0 0Z" fill="#fff" stroke="#000" stroke-width="4" stroke-linejoin="round"/><path d="M0 0C28 34 74 38 118 0Z" fill="url(#h)"/><path d="M-14 0H112M26 0L42 -20M50 0L66 -22M74 0L88 -16M26 0L42 20M50 0L66 22M74 0L88 16" fill="none" stroke="#000" stroke-width="2.5"/></g>
+<g id="p"><path d="M0 0C-22 -12 -20 -40 -7 -44L0 -36L7 -44C20 -40 22 -12 0 0Z" fill="#fff" stroke="#000" stroke-width="3.5" stroke-linejoin="round"/></g>
+<g id="b"><use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/><use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/><circle r="7" fill="#000"/><path d="M0 0V-20M0 0L19 -6M0 0L12 16M0 0L-12 16M0 0L-19 -6" stroke="#000" stroke-width="2"/></g></defs>
+<path d="M30 60C110 84 176 130 220 196C250 242 276 270 330 296L326 306C262 284 232 254 204 208C164 148 104 104 24 78Z" fill="#000"/>
+<path d="M150 130C160 96 176 74 204 54M196 186C166 206 140 214 104 214" fill="none" stroke="#000" stroke-width="6"/>
+<use href="#l" transform="translate(204 56) rotate(-8)"/>
+<use href="#l" transform="translate(196 124) rotate(14)"/>
+<use href="#l" transform="translate(236 196) rotate(-6)"/>
+<use href="#l" transform="translate(178 180) rotate(112)"/>
+<use href="#l" transform="translate(250 256) rotate(84)"/>
+<use href="#b" transform="translate(88 214) rotate(12)"/>
+<use href="#p" transform="translate(94 330) rotate(64)"/><use href="#p" transform="translate(338 366) rotate(-80)"/>
+</svg>

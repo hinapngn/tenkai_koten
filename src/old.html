@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>展開でえらぶ古典</title>
+<meta name="claude:search" content="好きな物語の展開から古典文学を探すページ。自由な言葉で検索するか、展開をチェックして絞り込むと、合う作品が一覧に並ぶ。年代、読む時間、無料で読める場所がわかり、結末は押したときだけ表示される。墨色の検索欄の下に、灰色の作品名の帯がついた白いカードが並ぶ。古典ブックガイド、名作診断、トロープ検索。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Shippori+Mincho:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1f1f1f);--ground:light-dark(#ebebeb,#121212);--band:light-dark(#dcdcdc,#3b3b3b);--head:light-dark(#2b2b2b,#2b2b2b);--panel:light-dark(#f5f5f5,#2b2b2b);--ink:light-dark(#222,#f2f2f2);--sub:light-dark(#555,#c4c4c4);--line:light-dark(#d6d6d6,#454545);--ctl:light-dark(#757575,#949494);--main:light-dark(#ad2e1a,#ff9f8a);--on:light-dark(#fff,#2b0a04);--err:light-dark(#ad2e1a,#ff9f8a);--toast:light-dark(#222,#f2f2f2);--ontoast:light-dark(#fff,#222);
+--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;--s8:32px;--s12:48px;--t:44px;--r:8px}
+@media(pointer:coarse){:root{--t:48px}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font:1rem/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,fieldset{margin:0;padding:0;border:0}h1,h2,h3{line-height:1.4;font-weight:700}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+button,select,.btn{min-height:var(--t);border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:var(--s2) var(--s4);background:var(--bg);border:1px solid var(--main);color:var(--main);font-weight:700;text-decoration:none}
+.btn.fill{background:var(--main);color:var(--on)}
+.txt{background:none;border:0;padding:var(--s2) 0;color:var(--main);text-decoration:underline;text-underline-offset:4px;text-align:start}
+.sub{color:var(--sub);font-size:.875rem}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+.w{max-width:1200px;margin:auto;padding-inline:var(--s4)}
+@media(min-width:600px){.w{padding-inline:var(--s6)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding-block:var(--s6);background:var(--head);color:#fff}header .sub,header .txt{color:#fff}header :focus-visible{outline-color:#fff}
+h1{font:800 2rem/1.4 "Shippori Mincho","Hiragino Mincho ProN",serif;margin-bottom:var(--s4)}
+#f{max-width:720px}#f label{font-weight:700;font-size:1.25rem;display:block}
+.row{display:flex;gap:var(--s2);margin-top:var(--s2)}
+#q{flex:1;min-height:var(--t);border:2px solid #fff;border-radius:var(--r);background:#fff;color:#222;padding:0 var(--s3)}
+#q[aria-invalid=true]{border-color:#ff8a70}
+#f .btn{padding-inline:var(--s6);background:#c03520;border-color:#c03520;color:#fff}
+#e{color:#ffb8a8;font-weight:700;margin-top:var(--s2)}
+#ex{display:flex;flex-wrap:wrap;gap:0 var(--s4);margin-top:var(--s2);list-style:none}
+</style>
+<header><div class="w"><h1>展開でえらぶ古典</h1>
+<form id="f" role="search" novalidate><label for="q">読みたい話</label>
+<p class="sub" id="qh">展開、雰囲気、作品名、作者名などを自由に書けます。「30分以内」のような時間も使えます。</p>
+<div class="row"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-describedby="qh e"><button class="btn fill">探す</button></div>
+<p id="e" role="alert"></p></form>
+<ul id="ex" aria-label="入力の例"></ul></div></header>
+<style>
+#lay{padding-block:var(--s6) var(--s12);display:grid;gap:var(--s8)}
+@media(min-width:840px){#lay{grid-template-columns:320px minmax(0,1fr);align-items:start}#go{display:none}}
+h2{font-size:1.5rem}
+#pick{background:var(--bg);border-radius:12px;padding:var(--s4)}
+#pick details{border-bottom:1px solid var(--line)}
+summary{min-height:var(--t);display:flex;align-items:center;gap:var(--s2);cursor:pointer;font-weight:700;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid var(--main);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px var(--s1) 0 auto;flex:none}
+details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.c{display:flex;align-items:center;gap:var(--s3);min-height:var(--t);cursor:pointer}
+.c input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--main)}
+#pick details>div{padding-bottom:var(--s3)}
+#lim{margin-top:var(--s6)}#lim legend{font-weight:700;padding:0}
+#lim>label[for=tm]{display:block;margin-top:var(--s2)}
+#tm{width:100%;max-width:240px;border:1px solid var(--ctl);background:var(--bg);padding:0 var(--s3);margin-top:var(--s1)}
+#go{width:100%;margin-top:var(--s6)}
+</style>
+<main id="lay" class="w">
+<section id="pick" aria-labelledby="ph"><h2 id="ph">展開から選ぶ</h2><p class="sub">いくつでも選べます。</p><div id="ts"></div>
+<fieldset id="lim"><legend>絞り込み</legend>
+<label class="c"><input type="checkbox" id="fr">無料で読める作品だけ</label>
+<label class="c"><input type="checkbox" id="sv">「読みたい」に入れた作品だけ</label>
+<label for="tm">読む時間</label><select id="tm"><option value="0">指定しない</option><option value="30">30分以内</option><option value="60">1時間以内</option><option value="180">3時間以内</option></select></fieldset>
+<button type="button" class="btn" id="go"></button></section>
+<style>
+#n{scroll-margin-top:var(--s4)}#n:focus{outline:0}
+#why{margin-top:var(--s1)}
+#sel{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s3);align-items:center}
+#sel .chip{border:1px solid var(--ctl);background:var(--bg);padding:var(--s1) var(--s3);text-align:start}
+#sel .txt{margin-inline-start:var(--s2)}
+#out{display:grid;gap:var(--s6);margin-top:var(--s4)}
+#out article{background:var(--bg);border-radius:12px;overflow:hidden}
+.hd{background:var(--band);padding:var(--s3) var(--s4)}
+h3{font:800 1.5rem/1.4 "Shippori Mincho","Hiragino Mincho ProN",serif}
+.bd{padding:var(--s4)}
+.bd>*+*{margin-top:var(--s4)}
+.k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3) var(--s4)}
+.k dt{font-size:.875rem;color:var(--sub)}.k dd{font-weight:700;line-height:1.4}
+@media(min-width:1000px){.k{grid-template-columns:repeat(4,minmax(0,1fr))}}
+h4{margin:0 0 var(--s1);font-size:1rem;color:var(--main);line-height:1.4}
+.d{background:var(--panel);border-radius:var(--r);padding:var(--s3) var(--s4)}.d dt{font-weight:700}.d dd+dt{margin-top:var(--s2)}
+.a{display:flex;flex-wrap:wrap;gap:var(--s2)}
+@media(max-width:599px){.a .btn{flex:1 1 100%}}
+article details{border-top:1px solid var(--line)}.bd>details+details{margin-top:0}article summary{color:var(--main);}
+article details>*:last-child{margin-bottom:var(--s3)}
+#none{padding:var(--s6) var(--s4);background:var(--bg);border-radius:12px}#none div{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+#ms{position:fixed;inset:auto var(--s4) max(16px,env(safe-area-inset-bottom)) var(--s4);max-width:560px;margin:auto;background:var(--toast);color:var(--ontoast);border-radius:var(--r);padding:var(--s2) var(--s4);display:flex;align-items:center;gap:var(--s4)}
+#ms span{flex:1}#ms button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:0 var(--s1);flex:none}#ms button:focus-visible{outline-color:currentColor}
+footer{background:var(--bg);padding-block:var(--s6) 96px}footer p{max-width:44em}footer a{color:var(--main)}
+</style>
+<section aria-labelledby="n"><h2 id="n" tabindex="-1"></h2><p id="why" class="sub"></p><div id="sel"></div><div id="out"></div></section></main>
+<footer><div class="w"><p>試作版です。展開の分類、あらすじ、注意書きは下書きで、本文との照合はまだ終わっていません。</p><p>読む時間は1分500字で計算した目安です。無料の作品は<a href="https://www.aozora.gr.jp/">青空文庫</a>へのリンクです。</p></div></footer>
+<div id="live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></div>
+<div id="ms" hidden><span></span><button type="button" id="un">元に戻す</button><button type="button" id="cl">閉じる</button></div>
+<script>
+{
+const G=[["驚き・謎",{twist:"最後にどんでん返し",who:"誰が味方か敵か分からない",liar:"語り手が信用できない",solve:"鮮やかな謎解き",murk:"真相が分からないまま終わる"}],
+["人との関係",{buddy:"変わり者の天才と助手",trust:"信じ抜く友情",betray:"友情と裏切り",sib:"家族・きょうだいの絆",revenge:"復讐",forgive:"許しと和解"}],
+["恋",{miss:"すれ違う恋",rank:"身分や立場を超えた恋",hate:"最悪の出会いから恋",obs:"執着の愛",devote:"一途な献身"}],
+["心の動き",{doom:"何の救いもない",dim:"みんな不幸、でも少し希望",guilt:"罪悪感に追われる",ruin:"才能や欲で身を滅ぼす",redo:"改心・やり直し"}],
+["雰囲気・世界",{art:"臨場感のある音楽・芸術",eerie:"美しくて怖い",beast:"人でなくなる・異形",closed:"逃げられない場所",social:"理不尽な社会",fun:"痛快・笑える"}]];
+const N=Object.assign({},...G.map(g=>g[1]));
+// 題名,著者,年,国,訳,字数(0=市販),青空文庫番号,読みやすさ,導入,展開,注意,結末,検索語
+const B=[
+["こころ","夏目漱石","1914年","日本","",162555,"148/773","読みやすい","学生の「私」は、影のある「先生」にひかれていく。先生には、誰にも言えない過去があった。",{betray:"恋をめぐって親友を出し抜く",guilt:"一生消えない",dim:"不幸：関係者のほぼ全員／希望：かなり薄い",miss:"本音を言えないまま進む三角関係"},"自殺","先生は親友Kの恋を知りながら先に結婚を申し込み、Kは自殺する。罪の意識を抱え続けた先生は、「私」に長い遺書を残して死を選ぶ。","三角関係 秘密 遺書 孤独 明治"],
+["人間失格","太宰治","1948年","日本","",73891,"35/301","読みやすい","人が怖くてたまらない男が、道化を演じて生き延びようとする。",{doom:"不幸：主人公と周囲／希望：ほぼなし",ruin:"酒と薬に崩れていく",liar:"手記なので本人の見方に偏る"},"自殺、薬物、性暴力","葉蔵は心中未遂や薬物依存の末に病院へ入れられ、自分を人間失格と感じて廃人のように暮らす。","鬱 孤独 道化 生きづらい 手記"],
+["坊っちゃん","夏目漱石","1906年","日本","",88997,"148/752","読みやすい","まっすぐで短気な江戸っ子が、四国の中学校へ先生として赴任する。",{fun:"歯切れのよい語りと仕返し",social:"職場のずるい上司に立ち向かう",trust:"山嵐との共闘",who:"同僚の誰が信用できるか揺れる"},"なし","坊っちゃんは山嵐と組んで赤シャツと野だいこを懲らしめ、辞職して東京へ帰る。","学校 先生 教師 正義 ユーモア"],
+["変身","カフカ","1915年","チェコ・ドイツ語","原田義人 訳",56542,"1235/49866","読みやすい","朝起きると、家族を養う会社員グレゴールは巨大な虫になっていた。",{beast:"理由もなく虫になる",doom:"不幸：主人公／希望：残された家族だけ",social:"働けなくなった人への視線",closed:"自分の部屋から出られない"},"家族からの暴力、死","家族に疎まれたグレゴールは衰弱して死ぬ。家族は肩の荷が下り、明るい気持ちで外出する。","虫 家族 不条理 介護 会社"],
+["少女地獄","夢野久作","1936年","日本","",106503,"96/935","読みやすい","誰からも好かれる看護婦には、息をするように嘘をつく癖があった。表題のもとに3編を収める。",{doom:"不幸：少女たち全員／希望：ほぼなし",who:"優しい人の言葉が次々に疑わしくなる",liar:"手紙で語られ、嘘が混じる",revenge:"3編目は命をかけた復讐"},"自殺、殺人、性暴力","「何んでも無い」の姫草ユリ子は嘘が重なって追い詰められ、命を絶ったと書き残す。ほかの2編も少女の破滅で終わる。","嘘 看護婦 手紙 女性"],
+["地獄変","芥川龍之介","1918年","日本","",26533,"879/60","古い仮名づかい","平安の世、傲慢な天才絵師が大殿から地獄の屏風絵を命じられる。",{art:"題材：絵／描写：とても濃い",ruin:"芸術のためにすべてを差し出す",doom:"不幸：絵師と娘／希望：なし",liar:"語り手が大殿をかばっている"},"残酷な死、自殺、性暴力をにおわせる場面","大殿は良秀の娘を牛車ごと焼く。良秀はその光景を見つめて屏風を完成させ、翌日の夜に命を絶つ。","画家 天才 狂気 平安"],
+["モルグ街の殺人事件","エドガー・アラン・ポー","1841年","アメリカ","佐々木直次郎 訳",35814,"94/605","少し硬い","密室で母娘が惨殺された。風変わりな天才デュパンが、新聞記事から謎に挑む。",{buddy:"変人度：高め／語り手が振り回される",solve:"名探偵ものの原点",twist:"犯人の正体が意外"},"殺人、遺体の描写","犯人は人間ではなく、船乗りが連れていたオランウータンだった。","探偵 密室 推理 ミステリー 相棒"],
+["クリスマス・カロル","ディケンズ","1843年","イギリス","森田草平 訳",88184,"914/4328","訳が古め","けちで冷たい老人スクルージの前に、クリスマスの精霊が現れる。",{redo:"一晩で人生を見つめ直す",dim:"暗い未来から希望へ（希望：大きい）",beast:"幽霊と三人の精霊",social:"貧しさへのまなざし"},"なし","孤独な死の未来を見たスクルージは心を入れ替え、貧しい書記の一家を助ける。","幽霊 冬 心温まる ハッピーエンド 感動"],
+["春琴抄","谷崎潤一郎","1933年","日本","",46467,"1383/56866","句読点が少ない","盲目の美しい三味線の名手と、彼女に仕える弟子・佐助の生涯。",{art:"題材：琴・三味線／描写：濃い",devote:"自分の身を差し出すほど",rank:"主人と奉公人、師匠と弟子",obs:"周囲には理解しがたい絆",eerie:"痛みと美しさが隣り合う"},"顔への加害、自傷","顔に熱湯を浴びせられた春琴を見ないため、佐助は自分の目を針で突く。二人は暗闇のなかで結ばれ続ける。","音楽 師弟 盲目 楽器 弟子"],
+["ロミオとヂュリエット","シェイクスピア","1597年ごろ","イギリス","坪内逍遥 訳",69963,"264/42773","訳がかなり古い","憎み合う二つの家の息子と娘が、一目で恋に落ちる。",{rank:"敵対する家どうし",miss:"知らせが届かない",dim:"不幸：若者たち／希望：両家の和解",forgive:"大きな犠牲のあと"},"自殺、決闘","ジュリエットの仮死を本当の死と思ったロミオは毒を飲み、目覚めたジュリエットも後を追う。両家はようやく和解する。","悲恋 恋愛 戯曲 家"],
+["野菊の墓","伊藤左千夫","1906年","日本","",33862,"58/647","読みやすい","15歳の政夫と年上のいとこ民子。仲のよさを大人たちがとがめ始める。",{miss:"好きと言えないまま離される",social:"世間体が二人を裂く",devote:"別れたあとも想い続ける"},"流産、病死","民子は望まない結婚をし、体を壊して亡くなる。手には政夫の写真と手紙が握られていた。","初恋 純愛 泣ける 切ない 悲恋"],
+["ジーキル博士とハイド氏の怪事件","スティーヴンソン","1886年","イギリス","佐々木直次郎 訳",74279,"888/33205","少し硬い","評判のよい博士が、なぜか凶悪な男ハイドをかばっている。友人の弁護士が調べ始める。",{twist:"有名すぎて今は驚きが薄い",ruin:"欲望を切り離そうとした報い",beast:"別の自分に乗っ取られる",who:"博士は被害者か共犯か"},"殺人、自殺","ジーキルとハイドは同一人物だった。薬で戻れなくなり、追い詰められて命を絶つ。","二重人格 科学 薬 正体"],
+["かもめ","チェーホフ","1896年","ロシア","神西清 訳",54571,"1155/51860","戯曲・読みやすい","湖畔の屋敷に集まる作家、女優、若者たち。誰もが別の誰かに恋をしている。",{miss:"ほぼ全員が片思い",dim:"不幸：ほぼ全員／希望：前に進む一人",art:"題材：演劇・小説／描写：中くらい"},"自殺","女優になる夢に傷ついたニーナは、それでも耐えて生きると語る。彼女を愛し続けたトレープレフは自殺する。","片思い 恋愛 女優 作家 夢"],
+["駈込み訴え","太宰治","1940年","日本","",13491,"35/277","読みやすい","「あの人は、ひどい」。一人の男が息もつかずに師を訴え始める。",{betray:"師への愛が裏返る",obs:"愛と憎しみが数行ごとに入れ替わる",liar:"興奮した独白だけで進む",twist:"語り手の名が最後に明かされる"},"なし","訴えていたのはイスカリオテのユダ。銀三十枚を受け取り、イエスを売り渡す。","師弟 嫉妬 一人語り 聖書"],
+["桜の森の満開の下","坂口安吾","1947年","日本","",16958,"1095/42618","読みやすい","桜の森だけを恐れる山賊が、さらってきた美しい女の言いなりになっていく。",{eerie:"満開の桜が恐ろしい",obs:"女の望みのために殺し続ける",beast:"女の正体が揺らぐ",murk:"現実だったのか分からない"},"殺人、遺体の描写","桜の下で女が鬼に見え、山賊は首を絞める。女は花びらになって消え、山賊の姿もなくなる。","鬼 桜 狂気 幻想"],
+["人間椅子","江戸川乱歩","1925年","日本","",15011,"1779/56648","読みやすい","女性作家に届いた分厚い手紙。差出人は、椅子の中に潜んで暮らしたという職人だった。",{twist:"最後の手紙で足元が揺れる",eerie:"触覚の気味悪さ",obs:"一方的でゆがんだ恋",liar:"手紙はどこまで本当か"},"つきまとい","二通目の手紙で、すべては創作だったと告げられる。本当に作り話だったのかは読者に残される。","手紙 ホラー 変態 怖い"],
+["恩讐の彼方に","菊池寛","1919年","日本","",22998,"83/496","読みやすい","主人を殺して逃げた男が、償いのために一人で岩山を掘り始める。",{redo:"20年以上かけて償う",revenge:"討つ側と討たれる側が出会う",forgive:"静かに心が動く",guilt:"行動で向き合う"},"殺人","仇討ちに来た主人の息子は、完成まで待つと決めて共に掘る。貫通の夜、二人は手を取り合って泣く。","仇討ち 償い 感動 トンネル 希望"],
+["Ｄ坂の殺人事件","江戸川乱歩","1925年","日本","",22230,"1779/56650","読みやすい","喫茶店から見ていた古本屋で妻が殺された。「私」は友人の明智小五郎を疑い始める。",{buddy:"変人度：高め／対等な友人",solve:"証言の食い違いに挑む",who:"友人が犯人かもしれない"},"殺人、性的な要素","犯人はそば屋の主人。被害者との倒錯した関係が、行き過ぎて死を招いていた。","探偵 明智小五郎 推理 ミステリー 相棒"],
+["二銭銅貨","江戸川乱歩","1923年","日本","",17297,"1779/56647","読みやすい","貧乏な青年二人が、二つに割れる銅貨から大金のありかを示す暗号を見つける。",{twist:"解けたと思った先がある",solve:"本格的な暗号",buddy:"知恵比べをする同居人",fun:"いたずら心のある結末"},"なし","暗号も大金も、語り手が友人をからかうために仕組んだ冗談だった。","暗号 推理 ミステリー 騙される"],
+["走れメロス","太宰治","1940年","日本","",9913,"35/1567","読みやすい","暴君に死刑を言い渡された男が、身代わりの友を残して妹の結婚式へ走る。",{trust:"一度ずつ疑い、それでも信じる",fun:"勢いのある語り口",redo:"王が心を動かされる",social:"人を信じない王に逆らう"},"なし","メロスは日没直前に戻り、友と殴り合って抱き合う。王は二人の仲間に入れてほしいと頼む。","友情 感動 ハッピーエンド 希望"],
+["山月記","中島敦","1942年","日本","",5845,"119/624","漢語が多い","詩人をめざした秀才が姿を消した。旧友は夜の山道で、一頭の虎に出会う。",{beast:"虎になっていく",ruin:"才能への自尊心と羞恥心",trust:"友が最後まで話を聞く",doom:"不幸：主人公と家族／希望：詩が残る"},"なし","虎になった李徴は詩と妻子のことを友に託し、姿を見せて二声三声ほえ、二度と現れなかった。","虎 詩人 挫折 才能 プライド"],
+["藪の中","芥川龍之介","1922年","日本","",8545,"879/179","読みやすい","藪で男の死体が見つかる。関係者の証言は、どれも食い違っていた。",{murk:"答えは示されない",liar:"全員の話が矛盾する",who:"三人とも自分の手で死なせたと言う"},"性暴力、殺人、自殺","盗人、妻、死んだ夫の霊がそれぞれ違う真相を語り、答えは出ないまま終わる。","証言 事件 ミステリー 裁判"],
+["瓶詰地獄","夢野久作","1928年","日本","",6932,"96/2381","読みやすい","海辺に流れ着いた三本の瓶。中には、無人島の兄妹が書いた手紙が入っていた。",{closed:"楽園のような無人島",doom:"不幸：兄妹／希望：ほぼなし",murk:"手紙の順番に矛盾がある",sib:"近すぎる兄と妹",eerie:"美しい島が地獄に変わる"},"近親愛、自殺","手紙は新しいものから並ぶ。罪に苦しむ兄妹は、救いの船が見えたとき海へ身を投げると記す。","無人島 兄妹 手紙 漂流"],
+["高瀬舟","森鴎外","1916年","日本","",8818,"129/45245","少し硬い","島流しの罪人が、なぜか晴れやかな顔で舟に乗っている。護送役は理由をたずねる。",{sib:"兄弟の思いやりが悲劇になる",murk:"罪かどうかの答えが出ない",social:"貧しさと裁き"},"自殺、安楽死","喜助は、自殺をはかって苦しむ弟に頼まれて刃を抜いた。役人は罪なのかと迷い、舟は黙って進む。","兄弟 安楽死 罪 江戸"],
+["黒猫","エドガー・アラン・ポー","1843年","アメリカ","佐々木直次郎 訳",10025,"94/530","少し硬い","動物好きだった男が酒におぼれ、かわいがっていた黒猫を手にかける。",{guilt:"猫の姿で追ってくる",ruin:"酒で人が変わる",eerie:"怪異か妄想か",doom:"不幸：全員／希望：なし",liar:"処刑を待つ男の告白"},"動物虐待、殺人","男は妻を殺して壁に塗り込める。警察の前で壁から猫の鳴き声がし、罪が暴かれる。","猫 ホラー 怖い 酒"],
+["外科室","泉鏡花","1895年","日本","",7484,"50/360","文語体で難しい","手術を前にした伯爵夫人が、麻酔をかたくなに拒む。眠ると秘密を話してしまうからだ。",{rank:"医師と伯爵夫人",miss:"たった一度のすれ違い",devote:"秘めた想いを守り通す",eerie:"白い手術室の緊張感"},"流血、自殺","夫人は執刀医が昔一目見た相手だと明かし、自ら胸を突く。医師も同じ日に命を絶つ。","医者 手術 一目惚れ 秘密 悲恋"],
+["名人伝","中島敦","1942年","日本","",5773,"119/621","漢語が多い","天下一の弓の名人をめざす男の、途方もない修業。",{ruin:"極めすぎた先にあるもの",fun:"大まじめなほら話",art:"題材：弓の技／描写：誇張たっぷり"},"なし","名人は弓を手に取らなくなり、ついには弓という道具の名前も使い方も忘れてしまう。","修行 師弟 達人 中国 弟子"],
+["セメント樽の中の手紙","葉山嘉樹","1926年","日本","",2575,"31/228","読みやすい","工事現場で働く男が、セメント樽の中から見知らぬ女性の手紙を見つける。",{social:"労働者の命が軽い",dim:"不幸：一部の人物／希望：解釈が分かれる",devote:"亡き恋人の行方を尋ねる"},"労働事故、死","恋人が機械に巻き込まれセメントになったと手紙は語る。男は酒をあおり、妻のお腹にいる七人目の子を見つめる。","労働 仕事 手紙 工場"],
+["陰獣","江戸川乱歩","1928年","日本","",67406,"1779/57503","読みやすい","実業家の妻が、正体不明の探偵作家から脅迫されている。同業の「私」が調べ始める。",{who:"疑いの向きが何度も変わる",twist:"推理が一度ひっくり返る",murk:"最後に疑いが残る",obs:"語り手も深みにはまる"},"殺人、性的な要素、自殺","「私」は脅迫者の正体が妻の静子だと迫り、彼女は命を絶つ。だが推理が正しかったのか、確信は持てない。","脅迫 探偵 ミステリー 正体"],
+["頸飾り","モーパッサン","1884年","フランス","辻潤 訳（1908年）",9166,"903/43555","訳がかなり古い","舞踏会のために借りた首飾りをなくした夫婦が、借金をして代わりを買う。",{twist:"典型的な型。今は先が読めるかも",ruin:"一夜の見栄が人生を変える",social:"階級へのあこがれ"},"なし","十年働いて借金を返したあと、なくした首飾りは安い模造品だったと知らされる。","借金 見栄 夫婦 皮肉"],
+["奉教人の死","芥川龍之介","1918年","日本","",9688,"879/49","古風な語り","長崎の教会で愛される少年が、町の娘に子を産ませたと告発され、追放される。",{twist:"最後に人物の見え方が変わる",devote:"弁解せずに耐える",social:"信じていた人々が背を向ける",forgive:"遅すぎた和解"},"火災、死","少年は火事から赤子を救って亡くなる。焼けた衣の下から、女性だったことが明らかになる。","教会 冤罪 長崎 キリシタン 誤解"],
+["葉桜と魔笛","太宰治","1939年","日本","",6166,"35/42376","読みやすい","余命わずかな妹のもとに届く、知らない男からの恋文。姉はある行動に出る。",{sib:"姉と妹のやさしい嘘",twist:"驚きは小さく、温かい",murk:"口笛の主は分からない",dim:"不幸：妹の病／希望：あり"},"病死","恋文は妹が自分で書いたものだった。姉が偽の手紙で約束した時刻に、本当に口笛が聞こえてくる。","姉妹 手紙 病気 泣ける 切ない"],
+["押絵と旅する男","江戸川乱歩","1929年","日本","",17518,"1779/56645","読みやすい","汽車で乗り合わせた老人は、窓に向けて一枚の押絵を立てかけていた。",{eerie:"蜃気楼のような世界",obs:"絵の中の娘に恋をする",murk:"夢だったのかもしれない",sib:"兄を想う弟"},"なし","老人の兄は、恋した押絵の娘のそばへ行くため絵の中に入った。娘は若いまま、兄だけが絵の中で老いていく。","幻想 絵 旅 列車 不思議"],
+["痴人の愛","谷崎潤一郎","1924年","日本","",181823,"1383/58093","読みやすい","まじめな会社員が、15歳のナオミを引き取り、理想の女性に育てようとする。",{obs:"支配する側が入れ替わる",ruin:"分かっていて抜け出せない",liar:"夫の言い分だけで語られる"},"未成年への支配的な関係、性的な要素","ナオミの浮気と嘘を知っても譲治は離れられず、すべて言いなりになる条件で一緒に暮らす。","夫婦 悪女 恋愛 支配"],
+["蟹工船","小林多喜二","1929年","日本","",62630,"156/1465","方言が多い","北の海で蟹を缶詰にする船。労働者たちは人間扱いされていなかった。",{social:"働く人が団結していく",closed:"逃げ場のない船",dim:"不幸：乗組員たち／希望：もう一度立ち上がる"},"暴力、性暴力、過酷な労働、死","ストライキは軍艦に鎮圧され、代表者が連れ去られる。残った人々は、もう一度立ち上がる。","労働 船 海 ブラック企業 仕事"],
+["山椒大夫","森鴎外","1915年","日本","",22427,"129/689","少し硬い","旅の途中でだまされ、母と引き離された姉弟が、奴隷として売られる。",{sib:"姉が弟を逃がす",dim:"不幸：家族全員／希望：再会",closed:"見張られた荘園",devote:"弟の未来に賭ける"},"人身売買、自殺","姉の安寿は弟を逃がして入水する。出世した厨子王は人の売買を禁じ、盲目になった母と再会する。","姉弟 安寿と厨子王 母 感動 泣ける"],
+["アクロイド殺し","アガサ・クリスティー","1926年","イギリス","",0,"","市販の訳は読みやすい","村の名士が殺された。引退したはずの名探偵ポアロが、隣人の医師と調べ始める。",{twist:"衝撃度：とても高い",who:"村の全員が何かを隠している",solve:"手がかりは公平に示される",buddy:"変人度：高め／語り手が助手役"},"殺人、自殺","犯人は、語り手のシェパード医師だった。手記には書かなかったことがあったと明かされる。","探偵 ポアロ 推理 ミステリー 騙される 相棒"],
+["そして誰もいなくなった","アガサ・クリスティー","1939年","イギリス","",0,"","市販の訳は読みやすい","孤島に招かれた十人が、童謡の歌詞どおりに一人ずつ死んでいく。",{closed:"嵐の孤島",who:"残った全員が疑わしい",twist:"衝撃度：とても高い",guilt:"全員が過去の罪を抱える",doom:"不幸：全員／希望：なし"},"殺人、自殺","犯人は途中で死んだと思われた元判事。法で裁けない罪を裁いたと、瓶に入れた告白文で明かされる。","孤島 推理 ミステリー 連続殺人 館"],
+["木曜日だった男","チェスタトン","1908年","イギリス","",0,"","市販の訳は読みやすい","詩人の刑事が、曜日の名で呼び合う無政府主義者の会議に潜入する。",{who:"敵のはずの全員が怪しい",twist:"何度もひっくり返る",fun:"悪夢のような追いかけっこ",murk:"最後は謎めいた寓話になる"},"なし","会議の仲間は、次々に自分と同じ潜入刑事だと分かる。首領「日曜日」の正体は、神のような謎として残る。","スパイ 潜入 刑事 組織 正体"],
+["嵐が丘","エミリー・ブロンテ","1847年","イギリス","",0,"","長編・人物が多い","荒野の屋敷に拾われた少年は、引き裂かれた恋の恨みを二つの家に向ける。",{obs:"死んでも終わらない",revenge:"次の世代まで巻き込む",dim:"不幸：ほぼ全員／希望：次の世代",rank:"屋敷の娘と拾われた孤児",liar:"家政婦の語りに偏りがある"},"虐待、死","ヒースクリフは復讐の果てに気力を失って死ぬ。残された若い二人は心を通わせ、憎しみの連鎖が終わる。","復讐 恋愛 屋敷 荒野 愛憎"],
+["高慢と偏見","ジェイン・オースティン","1813年","イギリス","",0,"","長編・会話が楽しい","感じの悪い資産家ダーシーと、気の強いエリザベス。互いの第一印象は最悪だった。",{hate:"誤解が少しずつほどける",fun:"皮肉のきいた会話",rank:"財産と家柄の差",miss:"一度目の告白は大失敗",sib:"仲のよい姉妹"},"なし","ダーシーの手紙と陰ながらの助けで誤解が解け、二人は結婚する。姉ジェーンも幸せになる。","恋愛 結婚 ツンデレ ハッピーエンド 会話"],
+["モンテ・クリスト伯","アレクサンドル・デュマ","1844年","フランス","",0,"","大長編・展開は速い","結婚を目前に無実の罪で投獄された船乗りが、莫大な財宝を手に戻ってくる。",{revenge:"正体を隠して追い詰める",closed:"14年の牢獄と脱獄",betray:"仲間の嫉妬がすべての始まり",fun:"痛快な逆転劇",forgive:"最後に一人を許す"},"自殺、毒殺","伯爵は三人の敵を破滅させるが、罪のない人まで巻き込んだことに迷い、最後の一人を許して旅立つ。","脱獄 無実 冤罪 財宝 逆転 冒険"],
+["罪と罰","ドストエフスキー","1866年","ロシア","米川正夫 訳",650267,"363/56656","長編・人物が多い","貧しい元大学生が、自分なりの理屈で金貸しの老婆を殺す。",{guilt:"熱にうかされるほど",redo:"最後に小さな再生",devote:"ソーニャが寄り添う",social:"貧しさに追い詰められる人々",dim:"不幸：多くの人物／希望：あり"},"殺人、自殺、貧困","ラスコーリニコフは自首してシベリアへ送られる。ついて来たソーニャへの愛に気づき、新しい人生が始まろうとする。","犯罪 刑事 心理戦 貧困"],
+["フランケンシュタイン","メアリー・シェリー","1818年","イギリス","宍戸儀一 訳",192701,"1176/44904","長編・手紙形式","命を作り出した若い科学者は、目を開けた怪物を見て逃げ出してしまう。",{beast:"怪物のほうが人間らしい",revenge:"造り主と怪物が追い合う",ruin:"知識への欲が招く",dim:"不幸：全員／希望：かなり薄い",guilt:"自分の生んだものから逃げられない"},"殺人、死","大切な人を次々に奪われた博士は、怪物を北極まで追って力尽きる。怪物は嘆き、死ぬために氷の海へ去る。","怪物 科学 孤独 人造人間 SF"]
+];
+const S=[["twist","どんでん|騙|だまさ|驚|衝撃|裏切られ|予想外|意外|ひっくり"],["who","味方|敵|疑心|正体|スパイ|疑わし|怪しい"],["liar","信用できない|信頼できない|嘘|うそ|叙述"],["solve","謎解|推理|ミステリ|探偵|トリック|暗号|事件"],["murk","真相|曖昧|考察|答えがない|もやもや|モヤモヤ|不条理"],
+["buddy","助手|相棒|バディ|コンビ|変わり者|変人|天才|探偵"],["trust","友情|親友|信じ|仲間"],["betray","裏切り|裏切る|裏切っ|嫉妬"],["sib","兄弟|姉妹|兄妹|姉弟|きょうだい|家族|親子|母|父"],["revenge","復讐|仕返し|復しゅう|仇|見返す|ざまぁ"],["forgive","許し|許す|和解|仲直り"],
+["miss","すれ違|片思|片想|悲恋|切ない|失恋|初恋|両片"],["rank","身分|禁断|格差|許されない恋|家柄"],["hate","最悪の出会い|ツンデレ|喧嘩|第一印象|犬猿"],["obs","執着|ヤンデレ|狂愛|重い愛|依存|歪んだ|ゆがんだ|束縛"],["devote","献身|一途|尽くす|純愛"],
+["doom","救いのない|救いがない|救いもない|鬱|うつ|暗い|絶望|後味|バッドエンド|胸糞|破滅|重い話"],["dim","少し希望|希望|みんな不幸|全員不幸|不幸|ビター|メリバ"],["guilt","罪悪感|罪|後悔|償"],["ruin","身を滅ぼ|破滅|転落|落ちぶれ|堕ち|狂気|見栄|挫折"],["redo","改心|やり直|更生|成長|立ち直|再生"],
+["art","音楽|芸術|絵|画家|楽器|演奏|演劇|ピアノ|三味線|琴"],["eerie","怖い|こわい|ホラー|幻想|耽美|不気味|怪談|妖し"],["beast","変身|怪物|異形|人外|虎|鬼|幽霊|お化け|妖怪"],["closed","無人島|孤島|密室|閉じ込|閉ざされ|監禁|牢|脱獄|逃げられ|サバイバル|クローズド"],["social","社会|理不尽|労働|仕事|貧|差別|ブラック|権力"],["fun","笑|楽し|痛快|明るい|スカッと|爽快|コメディ|ユーモア|暗くない|重くない"],
+["secret","秘密|隠し事|隠しごと"],["letter","手紙|手記|日記|書簡|遺書"],["mentor","師匠|弟子|師弟|教え子"],["triangle","三角関係|奪い合|恋敵"],["lonely","孤独|居場所|ひとりぼっち|一人ぼっち|生きづら|寂し|さみし"],["moral","善悪|善と悪|良心|倫理|葛藤|正しいのか"],["other","迷い込|異世界|別世界|不思議な世界|ファンタジ"],["animal","動物|猫|犬|狐|きつね|鳥|烏|カラス"],["adv","冒険|探検|宝探|海賊|わくわく|ワクワク"],["war","戦争|兵士|兵隊|戦場|軍隊|平和"],["ghost","幽霊|怪談|亡霊|お化け|妖怪|心霊"],["sf","sf|未来|ロボット|科学|人造人間|ディストピア"],
+["mask","正体|二重人格|仮面|真犯人"],["sacr","自己犠牲|犠牲|身代わり"],["death","死別|死に別れ|別れ|看取|泣ける|泣きたい"],["happy","ハッピーエンド|幸せな結末|大団円|幸せになる|心温まる|ほっこり|救われる"]];
+const EX=["みんな幸せになろうとして不幸になる話","30分で読める怖い話","天才に振り回される相棒","明るくて元気が出る話"];
+
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+let sel=[],q="",saved=[],undo=null,tid;
+try{saved=JSON.parse(localStorage.getItem("koten-saved")||"[]")}catch(e){}
+const mins=b=>b[5]?Math.max(5,Math.round(b[5]/500/5)*5):9999;
+const tl=m=>m===9999?"長さは版による":m<60?`約${m}分`:`約${Math.floor(m/60)}時間${m%60?m%60+"分":""}`;
+function parse(s){
+  s=s.normalize("NFKC").toLowerCase();let lim=0,m;
+  if(m=s.match(/(\d+)\s*分/))lim=+m[1];else if(m=s.match(/(\d+)\s*時間/))lim=m[1]*60;else if(/短い|短編|すぐ読|さくっと|サクッと/.test(s))lim=30;
+  const light=/暗くない|重くない|怖くない|明るい|元気/.test(s),neg=light?["doom","eerie","ruin","death"]:[];
+  const ids=S.filter(([i,r])=>new RegExp(r).test(s)&&!neg.includes(i)).map(x=>x[0]);
+  if(light&&!ids.includes("fun"))ids.push("fun");
+  const stop=/^(小説|古典|作品|物語|最後|展開|時間|無料|日本|自分|主人公|元気|幸)$/;
+  const w=(s.match(/[一-龠々]{2,}|[ァ-ヶー]{2,}|[a-z]{2,}/g)||[]).filter(x=>!stop.test(x));
+  if(s.length<5&&!w.includes(s)&&!lim)w.push(s);
+  return{ids,lim,w,neg,free:/無料|ただで/.test(s),s};
+}
+
+function say(t,f){$("ms").firstChild.textContent=t;$("live").textContent=t;undo=f;$("un").hidden=!f;$("ms").hidden=false;clearTimeout(tid);tid=setTimeout(()=>{if(!$("ms").contains(document.activeElement))$("ms").hidden=true},10000)}
+function store(){try{localStorage.setItem("koten-saved",JSON.stringify(saved));return true}catch(e){return false}}
+function find(){
+  const p=q?parse(q):null,T=+$("tm").value,rows=[];
+  for(const b of B){
+    const m=mins(b),t=b[9];
+    if(T&&m>T||p?.lim&&m>p.lim||($("fr").checked||p?.free)&&!b[5]||$("sv").checked&&!saved.includes(b[0]))continue;
+    const hit=sel.filter(i=>t[i]);if(sel.length&&!hit.length)continue;
+    let sc=hit.length*10,show=[...hit];
+    if(p){
+      const h=p.ids.filter(i=>t[i]);let x=h.length*3;
+      const head=(b[0]+b[1]).normalize("NFKC").toLowerCase(),body=(b[2]+b[3]+b[8]+b[11]+b[12]+Object.values(t).join("")).normalize("NFKC").toLowerCase();
+      for(const w of p.w){if(head.includes(w))x+=8;else if(body.includes(w))x+=2}
+      if(p.s.length>1&&head.includes(p.s.trim()))x+=20;
+      x-=p.neg.filter(i=>t[i]).length*4;
+      const only=!p.ids.length&&!p.w.length&&(p.lim||p.free);
+      if(x<=0&&!only)continue;sc+=x;show=[...new Set([...hit,...h])];
+    }
+    rows.push([sc,b,show,m]);
+  }
+  return{p,rows:rows.sort((a,b)=>b[0]-a[0])};
+}
+function run(){
+  const{p,rows}=find(),lims=[$("fr"),$("sv")].filter(x=>x.checked).length+(+$("tm").value?1:0);
+  $("n").textContent=q||sel.length||lims?`合う作品：${rows.length}件`:`すべての作品：${rows.length}件`;
+  $("go").textContent=`${rows.length}件の作品を見る`;$("live").textContent=$("n").textContent;
+  const y=[];if(p){if(p.ids.length)y.push("「"+p.ids.map(i=>N[i]).join("」「")+"」に近い話");if(p.lim)y.push(tl(p.lim).replace("約","")+"以内");if(p.free)y.push("無料");if(!y.length)y.push("「"+q+"」という言葉")}
+  $("why").textContent=p&&rows.length?y.join("、")+"で探し、合う順に並べました。":sel.length>1&&rows.length?"当てはまる展開が多い順に並べました。":"";
+  $("sel").innerHTML=(q?`<button type="button" class="chip" data-x="q" aria-label="検索「${esc(q)}」を外す">検索「${esc(q)}」 ×</button>`:"")+sel.map(i=>`<button type="button" class="chip" data-x="${i}" aria-label="${N[i]}を外す">${N[i]} ×</button>`).join("")+(q||sel.length||lims?`<button type="button" class="txt" data-x="all">条件をすべて消す</button>`:"");
+  $("out").innerHTML=rows.map(([,b,show,m])=>{
+    const i=B.indexOf(b),t=b[9],rest=Object.keys(t).filter(k=>!show.includes(k)),[au,no]=b[6].split("/"),on=saved.includes(b[0]);
+    const li=a=>`<dl class="d">${a.map(k=>`<dt>${N[k]}</dt><dd>${esc(t[k])}</dd>`).join("")}</dl>`;
+    return`<article aria-labelledby="b${i}"><div class="hd"><h3 id="b${i}">${esc(b[0])}</h3><p>${esc(b[1])}${b[4]?"／"+esc(b[4]):""}</p></div><div class="bd">
+<div><h4>あらすじ</h4><p>${esc(b[8])}</p></div>${show.length?`<div><h4>選んだ展開との合い方</h4>${li(show)}</div>`:""}
+<dl class="k"><div><dt>年代・国</dt><dd>${b[2]}・${b[3]}</dd></div><div><dt>読む時間</dt><dd>${tl(m)}</dd></div><div><dt>読みやすさ</dt><dd>${b[7]}</dd></div><div><dt>読める場所</dt><dd>${b[5]?"青空文庫（無料）":"市販の本"}</dd></div></dl>
+<p class="sub">内容の注意：${b[10]}</p>
+<div class="a">${b[5]?`<a class="btn" href="https://www.aozora.gr.jp/cards/${au.padStart(6,"0")}/card${no}.html" target="_blank" rel="noopener" aria-label="${esc(b[0])}を青空文庫で読む（外部サイト）">青空文庫で読む</a>`:""}<button type="button" class="btn s" data-i="${i}" aria-describedby="b${i}">${on?"✓ 読みたいに追加済み":"読みたいに入れる"}</button></div>
+${b[5]?"":`<p class="sub">書店、電子書籍、図書館で探せます。</p>`}
+<details><summary>結末を見る（ネタバレ）</summary><p>${esc(b[11])}</p></details>
+${rest.length?`<details><summary>ほかの展開を見る（ネタバレ）</summary>${li(rest)}</details>`:""}</div></article>`}).join("")||
+`<div id="none"><p><b>${$("sv").checked&&!saved.length?"「読みたい」に入れた作品はまだありません。":"合う作品が見つかりませんでした。"}</b></p><p>${$("sv").checked&&!saved.length?"作品の「読みたいに入れる」を押すと、ここに並びます。":"言葉を短くするか、条件を減らしてください。"}</p><div>${lims&&(q||sel.length)?`<button type="button" class="btn" data-x="lim">絞り込みだけ外す</button>`:""}<button type="button" class="btn" data-x="all">すべての作品を見る</button></div></div>`;
+}
+function tags(){
+  $("ts").innerHTML=G.map(([n,o],k)=>`<details data-g="${k}"${k?"":" open"}><summary>${n}<span class="sub"></span></summary><div>${Object.entries(o).map(([i,l])=>`<label class="c"><input type="checkbox" id="t-${i}" data-t="${i}">${l}</label>`).join("")}</div></details>`).join("");
+}
+function sync(){
+  for(const i in N)$("t-"+i).checked=sel.includes(i);
+  G.forEach(([,o],k)=>{const c=Object.keys(o).filter(i=>sel.includes(i)).length;document.querySelector(`[data-g="${k}"] .sub`).textContent=c?`${c}件選択中`:""});
+  run();
+}
+const snap=()=>({sel,q,open:false,txt:$("q").value,fr:$("fr").checked,sv:$("sv").checked,tm:$("tm").value});
+const put=d=>{sel=(d.sel||[]).filter(i=>N[i]);q=d.q||"";$("q").value=d.txt??q;$("fr").checked=!!d.fr;$("sv").checked=!!d.sv;$("tm").value=d.tm||"0";sync()};
+const err=t=>{$("e").textContent=t;$("q").toggleAttribute("aria-invalid",false);if(t)$("q").setAttribute("aria-invalid","true")};
+const top_=()=>$("n").focus();
+$("ex").innerHTML=EX.map(e=>`<li><button type="button" class="txt">${e}</button></li>`).join("");
+$("ex").onclick=e=>{if(!e.target.matches("button"))return;const o=snap(),had=sel.length;err("");put({...o,sel:[],q:e.target.textContent,txt:e.target.textContent});if(had)say("選んでいた展開を外して探しました。",()=>put(o));top_()};
+$("f").onsubmit=e=>{e.preventDefault();const v=$("q").value.trim();if(!v){err("読みたい話が入力されていません。「怖い話」のような短い言葉を入力してください。");$("q").focus();return}err("");q=v;run();top_()};
+$("q").oninput=()=>{if($("e").textContent)err("")};
+$("ts").onchange=e=>{const i=e.target.dataset.t;if(!i)return;sel=e.target.checked?[...sel,i]:sel.filter(x=>x!==i);sync()};
+for(const i of["fr","sv","tm"])$(i).onchange=run;
+$("go").onclick=top_;
+document.querySelector("main").addEventListener("click",e=>{const x=e.target.closest("[data-x]")?.dataset.x;if(!x)return;const o=snap();
+  if(x==="all"){put({});say("条件をすべて消しました。",()=>put(o))}
+  else if(x==="lim"){put({...o,fr:0,sv:0,tm:"0"});say("絞り込みを外しました。",()=>put(o))}
+  else if(x==="q")put({...o,q:"",txt:""});else put({...o,sel:sel.filter(i=>i!==x)});
+  top_()});
+function mark(n,on){saved=on?[...new Set([...saved,n])]:saved.filter(x=>x!==n);const b=document.querySelector(`.s[data-i="${B.findIndex(x=>x[0]===n)}"]`);if(b){b.textContent=on?"✓ 読みたいに追加済み":"読みたいに入れる"}return store()}
+$("out").onclick=e=>{const b=e.target.closest(".s");if(!b)return;const n=B[b.dataset.i][0],on=!saved.includes(n),ok=mark(n,on);
+  say(ok?`『${n}』を「読みたい」${on?"に入れました":"から外しました"}。`:"この端末に保存できませんでした。ページを閉じると「読みたい」が消えます。ブラウザの設定で保存を許可してください。",()=>mark(n,!on))};
+$("un").onclick=()=>{const f=undo;$("ms").hidden=true;f?.();$("live").textContent="元に戻しました。";top_()};
+$("cl").onclick=()=>{$("ms").hidden=true;top_()};
+const h=window.claude?.hot;h?.snapshot?.(snap);
+tags();sync();
+const start=d=>{if(d?.sel)put(d)};
+h?.ready?h.ready(start):h?.data&&start(h.data);
+}
+</script></body></html>
