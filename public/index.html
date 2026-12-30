@@ -393,7 +393,7 @@ const Q={"坊っちゃん":"考えてみると世間の大部分の人はわる�
 "外科室":"私はね、心に一つ秘密がある。",
 "黒猫":"してはいけないという、ただそれだけの理由で、自分が邪悪な、あるいは愚かな行為をしていることに、人はどんなにかしばしば気づいたことであろう。",
 "瓶詰地獄":"この美しい、楽しい島はもうスッカリ地獄です。",
-"人間椅子":"椅子の中の恋（！）それがまあ、どんなに不可思議な、陶酔的な魅力を持つか、実際に椅子の中へ這入って見た人でなくては、分るものではありません。",
+"人間椅子":"椅子の中に人間が隠れていようなどと、そんな馬鹿馬鹿しいことを、誰が想像致しましょう。",
 "野菊の墓":"……民さんは野菊のような人だ",
 "蟹工船":"人間の身体には、どの位の限度があるか、然しそれは当の本人よりも監督の方が、よく知っていた。",
 "山椒大夫":"わたしには構わないで、お前一人で逃げなくては。",
@@ -524,6 +524,8 @@ const ttl=t=>BR[t]?`${t.slice(0,BR[t])}<br>${t.slice(BR[t])}`:esc(t),len=t=>BR[t
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";"),V=$("view");
 const now=new Date(),day=Math.round((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(2026,11,27))/864e5);
 const at=(a,k)=>a[((k%a.length)+a.length)%a.length],by=t=>B.findIndex(b=>b[0]===t),cnt=i=>B.filter(b=>b[9][i]&&!sx(b,i)).length;
+// きょうの一冊を日付で決めるとき。書いていない日は順番に出る
+const PICK={"2026-12-30":"人間椅子"},ymd=[now.getFullYear(),now.getMonth()+1,now.getDate()].map(n=>String(n).padStart(2,"0")).join("-");
 $("date").innerHTML=`<b>${now.getMonth()+1}/${now.getDate()}</b> ${"日月火水木金土"[now.getDay()]}`;
 let sel=[],q="",txt="",tm="0",so="",saved=[],undo=null,tid,more=false,rev=false,shown="",pos={};
 try{saved=JSON.parse(localStorage.getItem("koten-saved")||"[]")}catch(e){}
@@ -568,7 +570,7 @@ const where=b=>[["青空文庫","（無料）",aoz(b)],KF.includes(b[0])&&["Kind
 const moT=n=>more?"ネタバレありの展開を閉じる":`ネタバレありの展開も見る（${n}つ）`,svT=on=>on?"「読みたい」に入れました":"「読みたい」に入れる";
 const views={
 today(){
-  const t=at(Object.keys(P),day),b=B[by(t)],p=P[t],s=B.filter(x=>mins(x)<=15&&x[0]!==t),top=(k,n)=>ids(k).sort((a,c)=>cnt(c)-cnt(a)).slice(0,n);
+  const t=PICK[ymd]||at(Object.keys(P),day),b=B[by(t)],p=P[t],s=B.filter(x=>mins(x)<=15&&x[0]!==t),top=(k,n)=>ids(k).sort((a,c)=>cnt(c)-cnt(a)).slice(0,n);
   const sh=[0,1,2].map(k=>at(s,day*3+k));
   return`<div class="w home"><section class="hero" aria-label="きょうの一冊"><div class="art" style="background:${p[1]}">${pic(b)}<h1 class="vt${two(t)}" tabindex="-1" style="--n:${len(t)}">${ttl(t)}</h1><p class="vt au${two(t)}" style="--n:${len(t)}">${esc(b[1])}</p></div>${qt(b)}<p class="ab">${esc(b[8])}</p><a class="b k" href="#book-${by(t)}">『${esc(t)}』のページへ</a></section>
 <section class="ix"><h2>展開を選ぶ</h2>${[6,4].map((n,k)=>`<h3>${["ネタバレなし","ネタバレあり"][k]}</h3>${top(k,n).map(i=>`<button type="button" class="x" data-one="${i}"><span>${N[i]}</span><span>${cnt(i)}冊</span></button>`).join("")}`).join("")}<a class="l" href="#plots">${Object.keys(N).length}の展開をすべて見る</a></section>
