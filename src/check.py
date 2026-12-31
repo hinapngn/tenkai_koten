@@ -35,4 +35,10 @@ for k in range(0,n,4):
     J=I[k:k+4]; h=[max(x.height for x in J[r:r+2]) for r in range(0,len(J),2)]; s=Image.new('RGB',(1584,sum(h)+24*(len(h)-1)),'#888')
     for j,x in enumerate(J): s.paste(x,(j%2*804,sum(h[:j//2])+24*(j//2)))
     s.save(f'{out}/check-{k//4+1}.png')
+# 説明文の決まり：読点は、ないと読み間違える所と、文の流れが切り替わる所だけ。2行の両方には付けない。各22字以内
+L=[l.rstrip('\n').split('|') for l in open('lines.txt',encoding='utf8') if l.strip()]
+for t,x,y in L:
+    if '、' in x and '、' in y: bad.append(f'説明文の2行とも読点がある {t}')
+    if max(len(x),len(y))>22 or (x+y).count('、')>1: bad.append(f'説明文が長いか読点が多い {t}')
+if sum('、' in z for r in L[-n:] for z in r[1:])>n*3//8: bad.append('足した本の説明文に読点が多い。8冊で3行までにし、取ると読みにくい文は言葉を変える')
 print(N,'冊',T[-n:]); print('\n'.join(bad) or '問題なし')
