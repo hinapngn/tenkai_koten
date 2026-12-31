@@ -229,6 +229,7 @@ nav a[aria-current]{border-bottom-color:var(--ink);font-weight:700}
 .gs fieldset{padding-top:24px;break-inside:avoid}
 .gs legend{width:100%;padding:0 0 6px;border-bottom:2px solid var(--rule);font:400 1.3rem/1.4 var(--ti);float:left}
 .gs label{clear:both;display:flex;align-items:center;gap:12px;min-height:var(--t);padding-inline:4px;border-bottom:1px solid var(--soft);cursor:pointer;line-height:1.4}
+.gs i{font-style:normal}
 .gs label:has(:checked){background:var(--mark);font-weight:700}
 .gs input,.fl input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--ink)}.gs span{flex:1}
 @media(min-width:760px){.gs{columns:3 280px;column-gap:32px}}
@@ -571,15 +572,16 @@ const nm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s・.ー=＝]/g,"");
 const key=b=>nm([b[0],b[1],AKA[b[0]]||"",...AU.filter(a=>b[1].includes(a[0])).map(a=>a[1])].join("|"));
 function say(t,f){$("ms").firstChild.textContent=t;$("live").textContent=t;undo=f;$("un").hidden=!f;$("ms").hidden=false;clearTimeout(tid);tid=setTimeout(()=>{if(!$("ms").contains(document.activeElement))$("ms").hidden=true},10000)}
 function store(){try{localStorage.setItem("koten-saved",JSON.stringify(saved));return true}catch(e){return false}}
-// rows：そのまま見せる本。hid：選んだ展開がネタバレになる本（押すまで見せない）
+// 展開をいくつか選んだときは、すべてに合う本だけ。rows：そのまま見せる本。hid：選んだ展開がネタバレになる本（押すまで見せない）
 function find(){
   const w=nm(q),T=+tm,rows=[],hid=[];
   for(const b of B){
     if(T&&mins(b)>T||w&&!key(b).includes(w))continue;
     const hit=sel.filter(i=>b[9][i]),ok=hit.filter(i=>!sx(b,i));
-    if(!sel.length||ok.length)rows.push([ok.length,b,ok]);else if(hit.length)hid.push([hit.length,b,hit]);
+    if(hit.length<sel.length)continue;
+    if(ok.length===sel.length)rows.push([ok.length,b,ok]);else hid.push([hit.length,b,hit]);
   }
-  const y=r=>+r[1][2].match(/\d+/)[0],o=so||(sel.length>1?"":"new"),cmp=o==="new"?(a,b)=>B.indexOf(b[1])-B.indexOf(a[1]):o==="len"?(a,b)=>mins(a[1])-mins(b[1])||a[1][5]-b[1][5]:o==="old"?(a,b)=>y(a)-y(b):(a,b)=>b[0]-a[0];
+  const y=r=>+r[1][2].match(/\d+/)[0],o=so||"new",cmp=o==="new"?(a,b)=>B.indexOf(b[1])-B.indexOf(a[1]):o==="len"?(a,b)=>mins(a[1])-mins(b[1])||a[1][5]-b[1][5]:o==="old"?(a,b)=>y(a)-y(b):(a,b)=>b[0]-a[0];
   return{rows:rows.sort(cmp),hid:hid.sort(cmp)};
 }
 const qt=b=>Q[b[0]]?`<p class="qt">「${esc(Q[b[0]])}」</p>`:"";
@@ -607,13 +609,13 @@ today(){
   return`<div class="w home"><section class="hero" aria-label="きょうの一冊"><div class="art" style="background:${p[1]}">${pic(b)}<h1 class="vt${two(t)}" tabindex="-1" style="--n:${len(t)}">${ttl(t)}</h1><p class="vt au${two(t)}" style="--n:${len(t)}">${esc(b[1])}</p></div>${qt(b)}<p class="ab">${esc(b[8])}</p><a class="b k" href="#book-${by(t)}">『${esc(t)}』のページへ</a></section>
 <section class="ix"><h2>展開を選ぶ</h2>${[6,4].map((n,k)=>`<h3>${["ネタバレなし","ネタバレあり"][k]}</h3>${top(k,n).map(i=>`<button type="button" class="x" data-one="${i}"><span>${N[i]}</span><span>${cnt(i)}冊</span></button>`).join("")}`).join("")}<a class="l" href="#plots">${Object.keys(N).length}の展開をすべて見る</a></section>
 <div class="sideb"><section class="sh"><h2>すきま時間に一冊</h2><ul>${sh.map(x=>`<li><a href="#book-${by(x[0])}"><h3>${esc(x[0])}</h3><span class="f">${tl(mins(x))}</span><span>${esc(x[1])}</span></a></li>`).join("")}</ul></section></div></div>`},
-plots(){return`<div class="w pg"><h1 tabindex="-1">展開を選ぶ</h1>${GS.map(([h,d,g])=>`<section class="gp"><h2>${h}</h2><p>${d}</p><div class="gs">${g.map(([n,o])=>`<fieldset><legend>${n}</legend>${Object.entries(o).map(([i,l])=>`<label><input type="checkbox" id="t-${i}" data-t="${i}"${sel.includes(i)?" checked":""}><span>${l}</span>${cnt(i)}冊</label>`).join("")}</fieldset>`).join("")}</div></section>`).join("")}</div><div class="bar" id="br" hidden><div class="w"><p id="bm" aria-live="polite"></p><a class="b" id="bg" href="#books"></a></div></div>`},
+plots(){return`<div class="w pg"><h1 tabindex="-1">展開を選ぶ</h1>${GS.map(([h,d,g])=>`<section class="gp"><h2>${h}</h2><p>${d}</p><div class="gs">${g.map(([n,o])=>`<fieldset><legend>${n}</legend>${Object.entries(o).map(([i,l])=>`<label><input type="checkbox" id="t-${i}" data-t="${i}"${sel.includes(i)?" checked":""}><span>${l}</span><i data-c="${i}">${also(i)}冊</i></label>`).join("")}</fieldset>`).join("")}</div></section>`).join("")}</div><div class="bar" id="br" hidden><div class="w"><p id="bm" aria-live="polite"></p><a class="b" id="bg" href="#books"></a></div></div>`},
 books(){
   const{rows,hid}=find(),c=rows.length,f=+tm;
   const ti=sel.length===1&&!q?`${N[sel[0]]}<span class="nw">（${c}冊）</span>`:sel.length||q||f?`合う本<span class="nw">（${c}冊）</span>`:`本の一覧<span class="nw">（${c}冊）</span>`;
   return`<div class="w pg"><h1 tabindex="-1">${ti}</h1>${form()}
 <div class="ch">${q?`<button type="button" data-x="q" aria-label="題名・著者名「${esc(q)}」を外す">題名・著者名「${esc(q)}」 ×</button>`:""}${sel.map(i=>`<button type="button" data-x="${i}" aria-label="${N[i]}を外す">${N[i]} ×</button>`).join("")}<a class="l" href="#plots">展開を選ぶ</a>${q||sel.length||f?`<button type="button" class="l" data-x="all">条件をすべて消す</button>`:""}</div>
-<div class="fl"><label>並べ方<select id="so">${sel.length>1?'<option value="">合う順</option>':""}<option value="new">新しく入った順</option><option value="len">短い順</option><option value="old">年代の古い順</option></select></label><label>読む時間<select id="tm"><option value="0">指定しない</option><option value="30">30分以内</option><option value="60">1時間以内</option><option value="180">3時間以内</option></select></label></div>
+<div class="fl"><label>並べ方<select id="so"><option value="new">新しく入った順</option><option value="len">短い順</option><option value="old">年代の古い順</option></select></label><label>読む時間<select id="tm"><option value="0">指定しない</option><option value="30">30分以内</option><option value="60">1時間以内</option><option value="180">3時間以内</option></select></label></div>
 ${c?`<div class="li">${lead(rows)}</div>`:`<div class="no"><p class="f">合う本が見つかりませんでした。</p><p>${q?"題名や著者名の一部だけを入れるか、":""}条件を減らしてみてください。</p>${f&&(q||sel.length)?`<button type="button" class="b" data-x="lim">読む時間の条件だけ外す</button>`:""}<button type="button" class="b" data-x="all">すべての本を見る</button></div>`}${hid.length?`<button type="button" class="l hb" id="hb" aria-expanded="${rev}">${hdT(hid.length)}</button><div class="li" data-h${rev?"":" hidden"}>${hid.map(r=>card(r[1],r[2],false)).join("")}</div>`:""}</div>`},
 shelf(){
   const r=saved.map(t=>B[by(t)]).filter(Boolean);
@@ -634,11 +636,13 @@ function flipH(){rev=!rev;const r=V.querySelector("[data-h]");r.hidden=!rev;$("h
 function mark(t){const b=$("sv"),on=saved.includes(t);if(b&&B[route()[1]][0]===t){b.textContent=svT(on);b.setAttribute("aria-pressed",on);b.classList.toggle("on",on)}else if(route()[0]==="shelf")keep()}
 let cur="";
 const route=()=>{const h=location.hash.slice(1),m=h.match(/^book-(\d+)$/);return m&&B[m[1]]?["book",+m[1],h]:views[h]&&h!=="book"?[h,0,h]:["today",0,"today"]};
-function bar(){if(!$("bm"))return;const o=find(),c=o.rows.length,f=[q?`題名・著者名「${q}」`:"",+tm?`${tl(+tm).replace("約","")}以内`:""].filter(Boolean).join("、");$("bm").textContent=sel.map(i=>N[i]).join("、")+(f?sel.length?`（${f}でも絞り込み中）`:`${f}で絞り込み中`:"");$("br").hidden=!sel.length&&!f;$("bg").textContent=c||!o.hid.length?`${c}冊の本を見る`:"結果を見る"}
+// その展開も選んだときの冊数。いくつか選ぶと、すべてに合う本だけが残る
+function also(i){const s=sel;sel=s.includes(i)?s:[...s,i];const c=find().rows.length;sel=s;return c}
+function bar(){if(!$("bm"))return;V.querySelectorAll("[data-c]").forEach(e=>e.textContent=`${also(e.dataset.c)}冊`);const o=find(),c=o.rows.length,f=[q?`題名・著者名「${q}」`:"",+tm?`${tl(+tm).replace("約","")}以内`:""].filter(Boolean).join("、");$("bm").textContent=sel.map(i=>N[i]).join("、")+(f?sel.length?`（${f}でも絞り込み中）`:`${f}で絞り込み中`:"");$("br").hidden=!sel.length&&!f;$("bg").textContent=c||!o.hid.length?`${c}冊の本を見る`:"結果を見る"}
 function draw(){
   const[v,n]=route();V.innerHTML=views[v](n);
   const a=v==="book"?"":v;document.querySelectorAll("nav a").forEach(x=>x.hash==="#"+a?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
-  if($("so")){$("so").value=so||(sel.length>1?"":"new");$("tm").value=tm}bar();
+  if($("so")){$("so").value=so||"new";$("tm").value=tm}bar();
 }
 function keep(id){const y=scrollY;V.style.minHeight=V.offsetHeight+"px";draw();scrollTo(0,y);V.style.minHeight="";$(id)?.focus({preventScroll:true})}
 function go(){
@@ -655,7 +659,7 @@ V.addEventListener("submit",e=>{e.preventDefault();q=txt=$("q").value.trim();rev
 V.addEventListener("input",e=>{if(e.target.id==="q")txt=e.target.value});
 V.addEventListener("change",e=>{const t=e.target,i=t.dataset.t;
   if(i){rev=false;sel=t.checked?[...sel,i]:sel.filter(x=>x!==i);bar()}
-  else if(t.id==="so"||t.id==="tm"){if(t.id==="so")so=t.value==="new"&&sel.length<2?"":t.value;if(t.id==="tm")tm=t.value;keep(t.id);$("live").textContent=V.querySelector("h1").textContent}});
+  else if(t.id==="so"||t.id==="tm"){if(t.id==="so")so=t.value==="new"?"":t.value;if(t.id==="tm")tm=t.value;keep(t.id);$("live").textContent=V.querySelector("h1").textContent}});
 V.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
   if(d.one){put({sel:[d.one]});to("books")}
   else if(d.x){const o=cond(),back=()=>{put(o);draw()};
