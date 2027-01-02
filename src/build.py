@@ -1,7 +1,7 @@
-import re,art,art2,art3,art4,art5,art6,art7
+import re,art,art2,art3,art4,art5,art6,art7,art8
 o=open('old.html',encoding='utf8').read()
 data=o[o.index('const G=['):o.index('const EX=')]
-i=data.index('\n];\nconst S=');data=data[:i].rstrip().rstrip(',')+',\n'+open('books2.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books3.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books4.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books5.txt',encoding='utf8').read().strip().rstrip(',')+data[i:]
+i=data.index('\n];\nconst S=');data=data[:i].rstrip().rstrip(',')+',\n'+open('books2.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books3.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books4.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books5.txt',encoding='utf8').read().strip().rstrip(',')+',\n'+open('books6.txt',encoding='utf8').read().strip().rstrip(',')+data[i:]
 # 市販の本6冊は2026-12-30に外した
 for t in ["アクロイド殺し", "そして誰もいなくなった", "木曜日だった男", "嵐が丘", "高慢と偏見", "モンテ・クリスト伯"]:
     data,n=re.subn(r'\n\["'+re.escape(t)+r'".*','',data); assert n==1,t
